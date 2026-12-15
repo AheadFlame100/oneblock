@@ -5,6 +5,7 @@ import {
   changeAdminPassword,
 } from "@/lib/security/admin-auth";
 import { requireAdminApi } from "@/lib/security/admin-route-guard";
+import { isHttpsRequest } from "@/lib/security/csrf";
 
 export async function POST(request: NextRequest) {
   const guard = await requireAdminApi(request);
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
   res.cookies.set(ADMIN_SESSION_COOKIE, result.rotatedSession.cookieValue, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttpsRequest(request),
     path: "/",
     maxAge: Math.floor(SESSION_MAX_AGE_MS / 1000),
   });

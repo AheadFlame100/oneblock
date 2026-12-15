@@ -9,9 +9,13 @@ import { BRAND } from "@/lib/brand";
 
 export function AdminLoginForm({
   authConfigured,
+  hasPasswordHash,
+  hasSessionSecret,
   logoAvailable,
 }: {
   authConfigured: boolean;
+  hasPasswordHash: boolean;
+  hasSessionSecret: boolean;
   logoAvailable: boolean;
 }) {
   const router = useRouter();
@@ -65,11 +69,20 @@ export function AdminLoginForm({
             <p className="font-semibold">
               Admin authentication is not yet configured in environment variables.
             </p>
+            <ul className="mt-2 space-y-1 font-mono-code text-[11px]">
+              <li>
+                • ADMIN_PASSWORD_HASH:{" "}
+                <strong>{hasPasswordHash ? "OK" : "Missing or invalid"}</strong>
+              </li>
+              <li>
+                • ADMIN_SESSION_SECRET:{" "}
+                <strong>{hasSessionSecret ? "OK" : "Missing or <16 chars"}</strong>
+              </li>
+            </ul>
             <p className="mt-2 text-[var(--ink-secondary)]">
               Run <code className="font-mono-code">node scripts/hash-password.mjs</code>{" "}
-              to generate a strong <code className="font-mono-code">ADMIN_PASSWORD_HASH</code>{" "}
-              and <code className="font-mono-code">ADMIN_SESSION_SECRET</code>, then set them
-              in <code className="font-mono-code">.env.local</code> (or Vercel Environment Variables).
+              and set both variables in <code className="font-mono-code">.env.local</code>{" "}
+              (or Vercel Environment Variables), then restart/redeploy.
             </p>
           </div>
         ) : null}

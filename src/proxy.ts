@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ADMIN_SESSION_COOKIE } from "@/lib/security/admin-auth";
+import { isHttpsRequest } from "@/lib/security/csrf";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -15,6 +16,7 @@ export function proxy(request: NextRequest) {
 
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const isDev = process.env.NODE_ENV === "development";
+  const isHttps = isHttpsRequest(request);
 
   const cspDirectives = [
     "default-src 'self'",
@@ -28,7 +30,7 @@ export function proxy(request: NextRequest) {
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    ...(isDev ? [] : ["upgrade-insecure-requests"]),
+    ...(isHttps ? ["upgrade-insecure-requests"] : []),
   ];
 
   const cspHeader = cspDirectives.join("; ");
@@ -51,7 +53,7 @@ export function proxy(request: NextRequest) {
     "Permissions-Policy",
     "camera=(), microphone=(), geolocation=()",
   );
-  if (!isDev) {
+  if (isHttps) {
     response.headers.set(
       "Strict-Transport-Security",
       "max-age=31536000; includeSubDomains",

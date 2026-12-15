@@ -3,8 +3,10 @@ import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
 import { hasApprovedLogoAsset } from "@/lib/brand-server";
 import {
   getActiveAdminSessionFromCookies,
-  isAdminAuthConfigured,
+  getAdminAuthDiagnostics,
 } from "@/lib/security/admin-auth";
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminLoginPage() {
   const existingSession = await getActiveAdminSessionFromCookies();
@@ -13,10 +15,13 @@ export default async function AdminLoginPage() {
   }
 
   const logoAvailable = hasApprovedLogoAsset();
+  const diagnostics = getAdminAuthDiagnostics();
 
   return (
     <AdminLoginForm
-      authConfigured={isAdminAuthConfigured()}
+      authConfigured={diagnostics.configured}
+      hasPasswordHash={diagnostics.hasPasswordHash}
+      hasSessionSecret={diagnostics.hasSessionSecret}
       logoAvailable={logoAvailable}
     />
   );

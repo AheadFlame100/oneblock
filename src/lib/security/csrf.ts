@@ -5,8 +5,14 @@ import { signValue, verifySignedValue, generateToken } from "@/lib/security/cryp
 export const CSRF_COOKIE_NAME = "oneblock_csrf";
 export const CSRF_HEADER_NAME = "x-csrf-token";
 
+export function isHttpsRequest(request: NextRequest): boolean {
+  const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  if (forwardedProto) return forwardedProto === "https";
+  return request.nextUrl.protocol === "https:";
+}
+
 export function getCsrfSecret(): string {
-  const secret = process.env.ADMIN_SESSION_SECRET;
+  const secret = process.env.ADMIN_SESSION_SECRET?.trim();
   if (secret && secret.length >= 16) {
     return `${secret}:csrf`;
   }
@@ -21,14 +27,18 @@ export function createCsrfTokenPair(): { rawToken: string; signedCookie: string 
 }
 
 export function verifySameOrigin(request: NextRequest): boolean {
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  if (!host) return false;
+  const allowedHosts = new Set<string>();
+  const xfh = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const host = request.headers.get("host")?.trim();
+  if (xfh) allowedHosts.add(xfh);
+  if (host) allowedHosts.add(host);
+  if (allowedHosts.size === 0) return false;
 
   const origin = request.headers.get("origin");
   if (origin) {
     try {
       const originHost = new URL(origin).host;
-      if (originHost !== host) return false;
+      if (!allowedHosts.has(originHost)) return false;
     } catch {
       return false;
     }
@@ -38,7 +48,7 @@ export function verifySameOrigin(request: NextRequest): boolean {
   if (!origin && referer) {
     try {
       const refererHost = new URL(referer).host;
-      if (refererHost !== host) return false;
+      if (!allowedHosts.has(refererHost)) return false;
     } catch {
       return false;
     }

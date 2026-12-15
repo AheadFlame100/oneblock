@@ -7,6 +7,7 @@ import {
 import {
   CSRF_COOKIE_NAME,
   createCsrfTokenPair,
+  isHttpsRequest,
   verifySameOrigin,
 } from "@/lib/security/csrf";
 
@@ -58,10 +59,12 @@ export async function POST(request: NextRequest) {
     csrfToken: rawToken,
   });
 
+  const secureCookie = isHttpsRequest(request);
+
   res.cookies.set(ADMIN_SESSION_COOKIE, result.cookieValue, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookie,
     path: "/",
     maxAge: Math.floor(SESSION_MAX_AGE_MS / 1000),
   });
@@ -69,7 +72,7 @@ export async function POST(request: NextRequest) {
   res.cookies.set(CSRF_COOKIE_NAME, signedCookie, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookie,
     path: "/",
     maxAge: Math.floor(SESSION_MAX_AGE_MS / 1000),
   });

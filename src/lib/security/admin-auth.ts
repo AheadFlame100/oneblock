@@ -26,15 +26,34 @@ export const LOCKOUT_DURATION_MS = 15 * 60 * 1000; // 15 minutes
 
 const GLOBAL_ATTEMPT_KEY = "global-shared-admin";
 
+function normalizeEnvSecret(value: string | undefined): string {
+  if (!value) return "";
+  return value.trim().replace(/^["']|["']$/g, "");
+}
+
+export function getAdminAuthDiagnostics(): {
+  hasSessionSecret: boolean;
+  hasPasswordHash: boolean;
+  configured: boolean;
+} {
+  const secret = normalizeEnvSecret(process.env.ADMIN_SESSION_SECRET);
+  const hash = normalizeEnvSecret(process.env.ADMIN_PASSWORD_HASH);
+  const hasSessionSecret = secret.length >= 16;
+  const hasPasswordHash = isScryptHashFormat(hash);
+  return {
+    hasSessionSecret,
+    hasPasswordHash,
+    configured: hasSessionSecret && hasPasswordHash,
+  };
+}
+
 export function isAdminAuthConfigured(): boolean {
-  const secret = process.env.ADMIN_SESSION_SECRET;
-  const hash = process.env.ADMIN_PASSWORD_HASH;
-  return Boolean(secret && secret.length >= 16 && isScryptHashFormat(hash));
+  return getAdminAuthDiagnostics().configured;
 }
 
 function getSessionSecret(): string {
-  const secret = process.env.ADMIN_SESSION_SECRET;
-  if (!secret || secret.length < 16) {
+  const secret = normalizeEnvSecret(process.env.ADMIN_SESSION_SECRET);
+  if (secret.length < 16) {
     throw new Error("ADMIN_SESSION_SECRET is missing or too short.");
   }
   return secret;
@@ -50,7 +69,7 @@ async function getActivePasswordHash(): Promise<string | null> {
         .eq("id", "primary")
         .maybeSingle();
       if (data && typeof data.password_hash === "string" && isScryptHashFormat(data.password_hash)) {
-        return data.password_hash;
+        return data.password_hash.trim();
       }
     } catch {
       // Fall back to env hash if table has no override row yet.
@@ -58,12 +77,12 @@ async function getActivePasswordHash(): Promise<string | null> {
   } else {
     const local = readLocalStore();
     if (isScryptHashFormat(local.adminPasswordHashOverride)) {
-      return local.adminPasswordHashOverride;
+      return (local.adminPasswordHashOverride as string).trim();
     }
   }
 
-  const envHash = process.env.ADMIN_PASSWORD_HASH;
-  return isScryptHashFormat(envHash) ? (envHash as string) : null;
+  const envHash = normalizeEnvSecret(process.env.ADMIN_PASSWORD_HASH);
+  return isScryptHashFormat(envHash) ? envHash : null;
 }
 
 export function deriveDeviceLabel(userAgent: string | null): string {

@@ -5,6 +5,7 @@ import { recordActivityLog } from "@/lib/data/repository";
 import {
   generateToken,
   hashPassword,
+  isScryptHashFormat,
   sanitizeText,
   sha256Hex,
   signValue,
@@ -28,7 +29,7 @@ const GLOBAL_ATTEMPT_KEY = "global-shared-admin";
 export function isAdminAuthConfigured(): boolean {
   const secret = process.env.ADMIN_SESSION_SECRET;
   const hash = process.env.ADMIN_PASSWORD_HASH;
-  return Boolean(secret && secret.length >= 16 && hash && hash.startsWith("scrypt$"));
+  return Boolean(secret && secret.length >= 16 && isScryptHashFormat(hash));
 }
 
 function getSessionSecret(): string {
@@ -48,7 +49,7 @@ async function getActivePasswordHash(): Promise<string | null> {
         .select("password_hash")
         .eq("id", "primary")
         .maybeSingle();
-      if (data && typeof data.password_hash === "string" && data.password_hash.startsWith("scrypt$")) {
+      if (data && typeof data.password_hash === "string" && isScryptHashFormat(data.password_hash)) {
         return data.password_hash;
       }
     } catch {
@@ -56,16 +57,13 @@ async function getActivePasswordHash(): Promise<string | null> {
     }
   } else {
     const local = readLocalStore();
-    if (
-      local.adminPasswordHashOverride &&
-      local.adminPasswordHashOverride.startsWith("scrypt$")
-    ) {
+    if (isScryptHashFormat(local.adminPasswordHashOverride)) {
       return local.adminPasswordHashOverride;
     }
   }
 
   const envHash = process.env.ADMIN_PASSWORD_HASH;
-  return envHash && envHash.startsWith("scrypt$") ? envHash : null;
+  return isScryptHashFormat(envHash) ? (envHash as string) : null;
 }
 
 export function deriveDeviceLabel(userAgent: string | null): string {

@@ -7,24 +7,33 @@ interface BrandLoaderProps {
 
 export function BrandLoader({
   label = "Loading ONEBLOCK...",
-  hasLogoAsset = false,
+  hasLogoAsset = true,
 }: BrandLoaderProps) {
   return (
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-[38vh] flex-col items-center justify-center gap-4 px-6 py-12 text-center"
+      className="flex min-h-[44vh] flex-col items-center justify-center gap-5 px-6 py-16 text-center"
     >
-      <div className="relative flex items-center justify-center">
+      <div className="relative flex h-24 w-24 items-center justify-center">
         <span
           aria-hidden="true"
-          className="absolute h-16 w-16 rounded-full border-2 border-[var(--accent-gold)]/30 border-t-[var(--accent-gold)] motion-safe:animate-spin"
+          className="absolute inset-0 rounded-full border-2 border-[var(--accent-gold)]/25 border-t-[var(--accent-gold)] motion-safe:animate-spin"
         />
-        <LogoMark size={48} hasLogoAsset={hasLogoAsset} />
+        <span
+          aria-hidden="true"
+          className="absolute inset-2 rounded-full border border-[#101D35]/20 border-b-[#101D35]/60 dark:border-[#F5F3EE]/20 dark:border-b-[#D7B978]"
+        />
+        <LogoMark size={64} hasLogoAsset={hasLogoAsset} />
       </div>
-      <p className="text-xs font-medium tracking-widest uppercase text-[var(--ink-secondary)]">
-        {label}
-      </p>
+      <div className="space-y-1">
+        <p className="font-editorial text-sm font-bold tracking-wider uppercase text-[var(--ink-primary)]">
+          ONEBLOCK · BSCE 1A
+        </p>
+        <p className="font-mono-code text-[11px] tracking-widest uppercase text-[var(--ink-secondary)]">
+          {label}
+        </p>
+      </div>
     </div>
   );
 }

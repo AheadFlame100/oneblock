@@ -22,6 +22,6 @@ rl.question("Enter new strong ONEBLOCK admin password (min 12 chars): ", (pw) =>
   });
   const sessionSecret = crypto.randomBytes(32).toString("hex");
   console.log("\nAdd these to .env.local or Vercel Environment Variables (server-only):");
-  console.log(`ADMIN_PASSWORD_HASH=scrypt$${salt}$${derived.toString("hex")}`);
+  console.log(`ADMIN_PASSWORD_HASH=scrypt:${salt}:${derived.toString("hex")}`);
   console.log(`ADMIN_SESSION_SECRET=${sessionSecret}`);
 });

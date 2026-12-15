@@ -12,12 +12,19 @@ export function hashPassword(password: string): string {
     r: SCRYPT_R,
     p: SCRYPT_P,
   });
-  return `scrypt$${salt}$${derived.toString("hex")}`;
+  // Colon separator avoids '$' variable expansion in dotenv / Next.js env loaders.
+  return `scrypt:${salt}:${derived.toString("hex")}`;
+}
+
+export function isScryptHashFormat(value: string | undefined | null): boolean {
+  if (!value) return false;
+  return value.startsWith("scrypt:") || value.startsWith("scrypt$");
 }
 
 export function verifyPassword(password: string, storedHash: string): boolean {
   if (!password || !storedHash) return false;
-  const parts = storedHash.split("$");
+  const separator = storedHash.startsWith("scrypt:") ? ":" : "$";
+  const parts = storedHash.split(separator);
   if (parts.length !== 3 || parts[0] !== "scrypt") {
     return false;
   }

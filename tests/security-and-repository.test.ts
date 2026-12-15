@@ -34,7 +34,7 @@ test("password hashing and verification use salted scrypt", () => {
   const pw = "StrongBSCE1A!Secret2026";
   const h1 = hashPassword(pw);
   const h2 = hashPassword(pw);
-  assert.ok(h1.startsWith("scrypt$"));
+  assert.ok(h1.startsWith("scrypt:"));
   assert.notEqual(h1, h2);
   assert.equal(verifyPassword(pw, h1), true);
   assert.equal(verifyPassword("wrong-password", h1), false);

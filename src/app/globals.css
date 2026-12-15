@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F5F3EE;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #EBE7DE;
+  --bg-accent-subtle: rgba(215, 185, 120, 0.14);
+  --bg-navy: #101D35;
+  --ink-primary: #101D35;
+  --ink-secondary: #526174;
+  --ink-on-navy: #F5F3EE;
+  --accent-gold: #D7B978;
+  --accent-gold-strong: #9E7C38;
+  --border-hairline: rgba(16, 29, 53, 0.14);
+  --border-strong: rgba(16, 29, 53, 0.28);
+  --cork-bg: #DFC9A6;
+  --cork-grid: rgba(114, 83, 45, 0.08);
+  --shadow-card: 0 2px 10px rgba(16, 29, 53, 0.06);
+  --shadow-elevated: 0 14px 32px rgba(16, 29, 53, 0.12);
+  --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+html[data-theme="dark"] {
+  --bg-canvas: #0C1628;
+  --bg-surface: #13213B;
+  --bg-surface-muted: #1A2B4B;
+  --bg-accent-subtle: rgba(215, 185, 120, 0.12);
+  --bg-navy: #091221;
+  --ink-primary: #F5F3EE;
+  --ink-secondary: #B9C4D4;
+  --ink-on-navy: #F5F3EE;
+  --accent-gold: #D7B978;
+  --accent-gold-strong: #E3CA92;
+  --border-hairline: rgba(245, 243, 238, 0.14);
+  --border-strong: rgba(215, 185, 120, 0.34);
+  --cork-bg: #29231B;
+  --cork-grid: rgba(215, 185, 120, 0.07);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+html[data-font-scale="sm"] {
+  font-size: 15px;
+}
+
+html[data-font-scale="md"],
+html:not([data-font-scale]) {
+  font-size: 16px;
+}
+
+html[data-font-scale="lg"] {
+  font-size: 18px;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Architectural subtle drafting grid */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Corkboard texture for Notice Wall */
+.corkboard-surface {
+  background-color: var(--cork-bg);
+  background-image:
+    radial-gradient(var(--cork-grid) 1px, transparent 1px),
+    radial-gradient(var(--cork-grid) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* Reduced motion support (OS preference + user toggle) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { PeopleView } from "@/components/public/PeopleView";
 import { getPublicSiteData } from "@/lib/data/repository";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "People — Class Officers",
-  description: "Official BSCE 1A student leadership profiles.",
-};
+export const metadata = createPageMetadata(
+  "Class Officers",
+  "Meet the official student officers representing BPSU BSCE 1A — Mayor, Vice Mayor, Secretary, Treasurer, Auditor, PIO, and Council.",
+  "/people",
+);
 
 export default async function PeoplePage() {
   const data = await getPublicSiteData();

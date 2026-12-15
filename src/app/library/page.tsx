@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { LibraryView } from "@/components/public/LibraryView";
 import { getPublicSiteData } from "@/lib/data/repository";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Online Library",
-  description:
-    "BSCE 1A Civil Engineering and general academic digital library with lawful links and permitted previews.",
-};
+export const metadata = createPageMetadata(
+  "Online Library",
+  "Civil Engineering-first digital library with curated BSCE collections, direct open-access textbooks, and lawful previews.",
+  "/library",
+);
 
 export default async function LibraryPage({
   searchParams,

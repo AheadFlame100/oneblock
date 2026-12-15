@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { ContactView } from "@/components/public/ContactView";
 import { getPublicSiteData } from "@/lib/data/repository";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact & Feedback",
-  description: "Official BSCE 1A links and private feedback submission.",
-};
+export const metadata = createPageMetadata(
+  "Contact & Feedback",
+  "Official BPSU BSCE 1A channels and private feedback submission.",
+  "/contact",
+);
 
 export default async function ContactPage() {
   const data = await getPublicSiteData();

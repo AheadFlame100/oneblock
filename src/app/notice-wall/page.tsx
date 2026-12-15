@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { NoticeWallView } from "@/components/public/NoticeWallView";
 import { getPublicSiteData } from "@/lib/data/repository";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Notice Wall",
-  description:
-    "Interactive corkboard bulletin board for BSCE 1A reminders, deadlines, and announcements.",
-};
+export const metadata = createPageMetadata(
+  "Notice Wall",
+  "Interactive corkboard bulletin board for BPSU BSCE 1A announcements, reminders, deadlines, and events.",
+  "/notice-wall",
+);
 
 export default async function NoticeWallPage({
   searchParams,

@@ -6,18 +6,37 @@ import { PreferencesProvider } from "@/components/providers/PreferencesProvider"
 import { BRAND } from "@/lib/brand";
 import { hasApprovedLogoAsset } from "@/lib/brand-server";
 import { getPublicSiteData } from "@/lib/data/repository";
+import { getSiteBaseUrl } from "@/lib/seo";
 import type { FontScale, Language, ThemeMode } from "@/types/oneblock";
 import "./globals.css";
 
+const SITE_TITLE = `${BRAND.name} — BPSU BSCE 1A`;
+const SITE_DESCRIPTION =
+  "ONEBLOCK — Official digital hub for Bataan Peninsula State University (BPSU) Main Campus, BS Civil Engineering Block 1A. One Identity. One Community. One Standard.";
+
 export const metadata: Metadata = {
+  metadataBase: getSiteBaseUrl(),
   title: {
-    default: `${BRAND.name} — BPSU BSCE 1A`,
+    default: SITE_TITLE,
     template: `%s · ${BRAND.name}`,
   },
-  description:
-    "ONEBLOCK — Official digital hub for Bataan Peninsula State University (BPSU) Main Campus, BS Civil Engineering Block 1A. One Identity. One Community. One Standard.",
+  description: SITE_DESCRIPTION,
   icons: {
     icon: BRAND.approvedLogoPath,
+    apple: BRAND.approvedLogoPath,
+  },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: SITE_TITLE,
+    locale: "en_PH",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   keywords: [
     "ONEBLOCK",

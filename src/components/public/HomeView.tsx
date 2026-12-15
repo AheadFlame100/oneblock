@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LogoMark } from "@/components/brand/LogoMark";
+import { Book3D } from "@/components/library/Book3D";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 import {
   ArrowUpRightIcon,
@@ -244,34 +245,39 @@ export function HomeView({ data }: { data: PublicSiteData }) {
             </div>
 
             <div className="mt-5 space-y-3">
-              {topBooks.map((book) => (
+              {topBooks.map((book, idx) => (
                 <div
                   key={book.id}
-                  className="flex flex-col justify-between gap-3 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 sm:flex-row sm:items-center"
+                  className="group flex flex-col justify-between gap-4 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 sm:flex-row sm:items-center"
                 >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono-code">
-                      <span className="font-semibold text-[var(--accent-gold-strong)]">
-                        {book.category}
-                      </span>
-                      <span
-                        className={`rounded px-1.5 py-0.5 font-semibold ${
-                          book.availability === "free_full_access"
-                            ? "bg-emerald-900/15 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300"
-                            : "bg-amber-900/15 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200"
-                        }`}
-                      >
-                        {book.availability === "free_full_access"
-                          ? t.library.freeFullAccess
-                          : t.library.previewOnly}
-                      </span>
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="shrink-0">
+                      <Book3D book={book} size="sm" floatIndex={idx} />
                     </div>
-                    <h3 className="mt-1 truncate font-semibold text-[var(--ink-primary)]">
-                      {book.title}
-                    </h3>
-                    <p className="truncate text-xs text-[var(--ink-secondary)]">
-                      {book.author}
-                    </p>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono-code">
+                        <span className="font-semibold text-[var(--accent-gold-strong)]">
+                          {book.category}
+                        </span>
+                        <span
+                          className={`rounded px-1.5 py-0.5 font-semibold ${
+                            book.availability === "free_full_access"
+                              ? "bg-emerald-900/15 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300"
+                              : "bg-amber-900/15 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200"
+                          }`}
+                        >
+                          {book.availability === "free_full_access"
+                            ? t.library.freeFullAccess
+                            : t.library.previewOnly}
+                        </span>
+                      </div>
+                      <h3 className="mt-1 truncate font-semibold text-[var(--ink-primary)]">
+                        {book.title}
+                      </h3>
+                      <p className="truncate text-xs text-[var(--ink-secondary)]">
+                        {book.author}
+                      </p>
+                    </div>
                   </div>
                   <Link
                     href={`/library?book=${encodeURIComponent(book.slug)}`}

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import { Book3D } from "@/components/library/Book3D";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { ArrowUpRightIcon, BookOpenIcon, CloseIcon } from "@/components/ui/Icons";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -259,60 +259,72 @@ export function LibraryView({
             {t.common.noResults}
           </p>
         ) : (
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {filteredBooks.map((book) => (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredBooks.map((book, idx) => (
               <article
                 key={book.id}
-                className="flex flex-col justify-between rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 shadow-xs"
+                className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-xs transition-colors hover:border-[var(--accent-gold)]"
               >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code">
-                    <span className="font-semibold text-[var(--accent-gold-strong)]">
-                      {book.category}
-                    </span>
-                    <span
-                      className={`rounded px-2 py-0.5 font-semibold ${
-                        book.availability === "free_full_access"
-                          ? "bg-emerald-900/15 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300"
-                          : "bg-amber-900/15 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200"
-                      }`}
-                    >
-                      {book.availability === "free_full_access"
-                        ? t.library.freeFullAccess
-                        : t.library.previewOnly}
-                    </span>
+                {/* Floating 3D Book Showcase Shelf */}
+                <button
+                  type="button"
+                  onClick={() => setActiveBook(book)}
+                  aria-label={`${t.library.viewDetails}: ${book.title}`}
+                  className="drafting-grid flex w-full flex-col items-center justify-center border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 pt-5 pb-3 focus-visible:outline-none"
+                >
+                  <Book3D book={book} size="md" floatIndex={idx} />
+                </button>
+
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code">
+                      <span className="font-semibold text-[var(--accent-gold-strong)]">
+                        {book.category}
+                      </span>
+                      <span
+                        className={`rounded px-2 py-0.5 font-semibold ${
+                          book.availability === "free_full_access"
+                            ? "bg-emerald-900/15 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300"
+                            : "bg-amber-900/15 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200"
+                        }`}
+                      >
+                        {book.availability === "free_full_access"
+                          ? t.library.freeFullAccess
+                          : t.library.previewOnly}
+                      </span>
+                    </div>
+
+                    <h3 className="font-editorial mt-2.5 text-lg font-bold text-[var(--ink-primary)]">
+                      {book.title}
+                    </h3>
+                    <p className="mt-1 text-xs font-medium text-[var(--ink-secondary)]">
+                      {book.author} · {book.format.toUpperCase()}
+                    </p>
+                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {book.description}
+                    </p>
                   </div>
 
-                  <h3 className="font-editorial mt-3 text-lg font-bold text-[var(--ink-primary)]">
-                    {book.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-medium text-[var(--ink-secondary)]">
-                    {book.author} · {book.format.toUpperCase()}
-                  </p>
-                  <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {book.description}
-                  </p>
-                </div>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-4">
+                    <button
+                      type="button"
+                      onClick={() => setActiveBook(book)}
+                      className="inline-flex items-center gap-1.5 rounded border border-[var(--border-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-gold)]"
+                    >
+                      <BookOpenIcon className="h-3.5 w-3.5" />
+                      <span>{t.library.viewDetails}</span>
+                    </button>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setActiveBook(book)}
-                    className="inline-flex items-center gap-1.5 rounded border border-[var(--border-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-gold)]"
-                  >
-                    <BookOpenIcon className="h-3.5 w-3.5" />
-                    <span>{t.library.viewDetails}</span>
-                  </button>
-
-                  <a
-                    href={book.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-gold-strong)] hover:underline"
-                  >
-                    <span>{t.library.openLawfulSource}</span>
-                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                  </a>
+                    <a
+                      href={book.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-gold-strong)] hover:underline"
+                    >
+                      <span>{t.library.openLawfulSource}</span>
+                      <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
@@ -355,24 +367,12 @@ export function LibraryView({
               </button>
             </div>
 
-            <div className="mt-5 grid gap-5 sm:grid-cols-12">
-              <div className="relative flex aspect-[3/4] items-center justify-center rounded border border-[var(--border-hairline)] bg-[var(--bg-surface-muted)] sm:col-span-4">
-                {activeBook.coverUrl ? (
-                  <Image
-                    src={activeBook.coverUrl}
-                    alt={activeBook.coverAlt ?? activeBook.title}
-                    fill
-                    sizes="200px"
-                    className="rounded object-cover"
-                  />
-                ) : (
-                  <span className="px-3 text-center font-mono-code text-[11px] text-[var(--ink-secondary)]">
-                    {activeBook.format.toUpperCase()} Reference
-                  </span>
-                )}
+            <div className="mt-5 grid items-center gap-6 sm:grid-cols-12">
+              <div className="book-3d-interactive drafting-grid flex items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-6 sm:col-span-5">
+                <Book3D book={activeBook} size="lg" />
               </div>
 
-              <div className="space-y-3 sm:col-span-8">
+              <div className="space-y-3 sm:col-span-7">
                 <div className="flex flex-wrap gap-2 text-xs font-mono-code">
                   <span
                     className={`rounded px-2 py-0.5 font-semibold ${

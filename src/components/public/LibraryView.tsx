@@ -265,15 +265,27 @@ export function LibraryView({
                 key={book.id}
                 className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-xs transition-colors hover:border-[var(--accent-gold)]"
               >
-                {/* Floating 3D Book Showcase Shelf */}
-                <button
-                  type="button"
-                  onClick={() => setActiveBook(book)}
-                  aria-label={`${t.library.viewDetails}: ${book.title}`}
-                  className="drafting-grid flex w-full flex-col items-center justify-center border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 pt-5 pb-3 focus-visible:outline-none"
-                >
-                  <Book3D book={book} size="md" floatIndex={idx} />
-                </button>
+                {/* Floating 3D Book Showcase Shelf — click opens directly to read (or opens inline preview when embedded) */}
+                {book.previewEmbedUrl ? (
+                  <button
+                    type="button"
+                    onClick={() => setActiveBook(book)}
+                    aria-label={`${t.library.viewDetails}: ${book.title}`}
+                    className="drafting-grid flex w-full flex-col items-center justify-center border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 pt-5 pb-3 focus-visible:outline-none"
+                  >
+                    <Book3D book={book} size="md" floatIndex={idx} />
+                  </button>
+                ) : (
+                  <a
+                    href={book.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.library.openLawfulSource}: ${book.title}`}
+                    className="drafting-grid flex w-full flex-col items-center justify-center border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 pt-5 pb-3 focus-visible:outline-none"
+                  >
+                    <Book3D book={book} size="md" floatIndex={idx} />
+                  </a>
+                )}
 
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
@@ -306,6 +318,24 @@ export function LibraryView({
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-4">
+                    <a
+                      href={book.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded bg-[#101D35] px-3.5 py-1.5 text-xs font-semibold text-[#F5F3EE] transition-colors hover:bg-[#192D52]"
+                    >
+                      <span>
+                        {book.availability === "free_full_access"
+                          ? language === "fil"
+                            ? "Basahin Ngayon"
+                            : "Read Now"
+                          : language === "fil"
+                            ? "Buksan ang Preview"
+                            : "Open Preview"}
+                      </span>
+                      <ArrowUpRightIcon className="h-3.5 w-3.5 text-[#D7B978]" />
+                    </a>
+
                     <button
                       type="button"
                       onClick={() => setActiveBook(book)}
@@ -314,16 +344,6 @@ export function LibraryView({
                       <BookOpenIcon className="h-3.5 w-3.5" />
                       <span>{t.library.viewDetails}</span>
                     </button>
-
-                    <a
-                      href={book.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-gold-strong)] hover:underline"
-                    >
-                      <span>{t.library.openLawfulSource}</span>
-                      <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                    </a>
                   </div>
                 </div>
               </article>

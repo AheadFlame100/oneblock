@@ -250,7 +250,12 @@ export function HomeView({ data }: { data: PublicSiteData }) {
                   key={book.id}
                   className="group flex flex-col justify-between gap-4 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 sm:flex-row sm:items-center"
                 >
-                  <div className="flex items-center gap-4 min-w-0">
+                  <a
+                    href={book.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-w-0 flex-1 items-center gap-4"
+                  >
                     <div className="shrink-0">
                       <Book3D book={book} size="sm" floatIndex={idx} />
                     </div>
@@ -271,20 +276,34 @@ export function HomeView({ data }: { data: PublicSiteData }) {
                             : t.library.previewOnly}
                         </span>
                       </div>
-                      <h3 className="mt-1 truncate font-semibold text-[var(--ink-primary)]">
+                      <h3 className="mt-1 truncate font-semibold text-[var(--ink-primary)] group-hover:underline">
                         {book.title}
                       </h3>
                       <p className="truncate text-xs text-[var(--ink-secondary)]">
                         {book.author}
                       </p>
                     </div>
+                  </a>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <a
+                      href={book.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded bg-[#101D35] px-3 py-1.5 text-xs font-medium text-[#F5F3EE] hover:bg-[#192D52]"
+                    >
+                      {book.availability === "free_full_access"
+                        ? language === "fil"
+                          ? "Basahin"
+                          : "Read"
+                        : "Preview"}
+                    </a>
+                    <Link
+                      href={`/library?book=${encodeURIComponent(book.slug)}`}
+                      className="rounded border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--accent-gold)]"
+                    >
+                      {t.common.readMore}
+                    </Link>
                   </div>
-                  <Link
-                    href={`/library?book=${encodeURIComponent(book.slug)}`}
-                    className="shrink-0 rounded border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--accent-gold)]"
-                  >
-                    {t.common.readMore}
-                  </Link>
                 </div>
               ))}
             </div>

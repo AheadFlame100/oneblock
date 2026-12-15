@@ -49,6 +49,10 @@ Progress and verification log for **ONEBLOCK — BPSU BSCE 1A**.
 ### Remaining External Prerequisites & Security Limitations
 - **Approved circular ONEBLOCK logo integrated**: Installed verbatim at `public/images/oneblock-logo.jpg` and active across header, hero dossier, footer, branded loader, favicon metadata, and Admin Portal (`LogoMark` via `hasApprovedLogoAsset()`).
 - **Official BSCE 1A officer photos integrated (`MEET.zip`)**: Added the 7 officer portrait assets into `public/images/officers/` and populated all 7 official BSCE 1A officers (`Emmanuel James C. Dela Cruz` — Mayor, `Daniel Louie Izon` — Vice Mayor, `Mary Rose De Leon` — Secretary, `Abiniev B. Diana` — Treasurer, `Rise Avelino` — Auditor, `Gian Carlo Magtanong` — PIO, `Crystal Bilugan` — Officer). Removed empty photo placeholders and extra Notice Wall sample announcements, leaving only the website introduction notice on Notice Wall and a clean empty state on Gallery until approved photos are uploaded.
+- **Live Vercel production deployment verified (2026-12-15)**:
+  - Configured Vercel project `oneblock` (`prj_pEfcJ7Ym1OWeaclyjoLrEV4uhfbP`) environment variables (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, plus encrypted `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`).
+  - Redeployed production (`dpl_HujTazgZ8Rv9StyhvWjMyGLb1FWP` → `READY`) at `https://oneblock-six.vercel.app`.
+  - Verified live production responses: `/api/health` (`200`, `supabaseConfigured: true`, `adminAuthConfigured: true`), `/admin/login` (`200`, unconfigured banner absent, login ready), and `/people` (`200`, serving live Supabase officer hierarchy without preview fallback).
 - **Live Supabase database, RLS & storage verified (2026-12-15)**:
   - Executed `supabase/ALL_IN_ONE_SETUP.sql` in Supabase Dashboard SQL Editor (`Success`).
   - `npm run check:supabase` verified live connection (`noticesCount: 1`, `officersCount: 7`, `libraryBooksCount: 9`).

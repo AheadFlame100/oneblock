@@ -82,11 +82,50 @@ body {
 /* Corkboard texture for Notice Wall */
 .corkboard-surface {
   background-color: var(--cork-bg);
+  background-image: url("/images/textures/cork-board.jpg");
+  background-size: 440px 440px;
+  background-repeat: repeat;
+}
+
+html[data-theme="dark"] .corkboard-surface {
   background-image:
-    radial-gradient(var(--cork-grid) 1px, transparent 1px),
-    radial-gradient(var(--cork-grid) 1px, transparent 1px);
-  background-size: 18px 18px;
-  background-position: 0 0, 9px 9px;
+    linear-gradient(rgba(11, 18, 33, 0.56), rgba(11, 18, 33, 0.56)),
+    url("/images/textures/cork-board.jpg");
+}
+
+/* Real sticky-note paper lines and curled-corner lift shadow */
+.sticky-note-paper {
+  position: relative;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(16, 29, 53, 0.055) 28px
+  );
+  background-position: 0 38px;
+}
+
+html[data-theme="dark"] .sticky-note-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(245, 243, 238, 0.06) 28px
+  );
+}
+
+.sticky-note-paper::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  z-index: -1;
+  width: 55%;
+  height: 16px;
+  background: rgba(16, 22, 34, 0.34);
+  filter: blur(6px);
+  transform: rotate(2.6deg);
+  pointer-events: none;
 }
 
 /* Accessible focus ring */
